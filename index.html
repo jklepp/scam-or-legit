@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Scam or legit</title>
+<meta name="claude:search" content="A family party quiz game about spotting scams. Teams look at a text, call, realistic mock email or letter, vote scam or legit, then see the giveaways highlighted. Bright Christmas red and green game-show look with a raccoon scammer in a Santa hat. Works on a phone or TV, like a trivia night or spot-the-fake game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A family game about spotting scams. Vote as a team, then see the giveaway.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scam or legit?">
+<meta property="og:description" content="A family game about spotting scams. Vote as a team, then see the giveaway.">
+<meta property="og:url" content="https://jklepp.github.io/scam-or-legit/">
+<meta property="og:image" content="https://jklepp.github.io/scam-or-legit/preview.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A raccoon in a Santa hat on the phone, next to the words Scam or legit?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light;--red:#c4122f;--deep:#8d0a20;--pine:#0c4a35;--gold:#ffd23f;--snow:#fff;--ink:#1d1416}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--red);color:var(--snow);font:600 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.big{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,9vw,84px)}h2{font-size:clamp(28px,4.5vw,44px)}p{margin:0}
+button,input{font:800 17px/1.2 Nunito,system-ui,sans-serif;min-height:48px;border-radius:12px;border:0;color:var(--ink)}
+button{cursor:pointer;padding:10px 18px;background:var(--snow)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.go{background:var(--gold);font:400 24px/1.1 "Lilita One",Impact,sans-serif;padding:16px 28px;box-shadow:0 5px 0 #b58900}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #b58900}
+main{max-width:1200px;margin:auto;padding:clamp(18px,3vw,40px) max(16px,4vw)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="coon" viewBox="0 0 300 300">
+<path d="M40 300c0-70 45-105 110-105s110 35 110 105z" fill="#6d7480"/><path d="M95 300c0-50 20-78 55-78s55 28 55 78z" fill="#c9ced6"/>
+<path d="M62 118 50 62l52 22zM238 118l12-56-52 22z" fill="#4b515c"/>
+<path d="M150 72c62 0 100 32 104 78 2 22-22 34-40 48-18 13-38 26-64 26s-46-13-64-26c-18-14-42-26-40-48 4-46 42-78 104-78z" fill="#8a919d"/>
+<path d="M150 112c-20 0-28 50-28 78 0 20 12 34 28 34s28-14 28-34c0-28-8-78-28-78z" fill="#eef0f3"/>
+<path d="M50 152c14-26 56-30 82-10-4 34-34 48-58 40-16-6-26-18-24-30zM250 152c-14-26-56-30-82-10 4 34 34 48 58 40 16-6 26-18 24-30z" fill="#23262d"/>
+<circle cx="98" cy="154" r="15" fill="#fff"/><circle cx="202" cy="154" r="15" fill="#fff"/><circle cx="104" cy="156" r="8" fill="#111"/><circle cx="196" cy="156" r="8" fill="#111"/>
+<ellipse cx="150" cy="190" rx="13" ry="9" fill="#15171c"/><path d="M132 206c10 9 28 9 40-4" fill="none" stroke="#15171c" stroke-width="4" stroke-linecap="round"/>
+<path d="M66 92C84 30 150 2 222 34c20 9 32 30 34 54-20-14-36-14-50-6 4 8 6 14 6 18z" fill="#e8203f"/><path d="M206 82c14-8 30-8 50 6-2-24-14-45-34-54 6 20 0 38-16 48z" fill="#a90d28"/>
+<circle cx="258" cy="98" r="17" fill="#fff"/><path d="M62 104c40-30 124-34 172-4" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round"/>
+<path d="M22 236c-8-40 0-78 22-98l24 16c-8 18-10 38-6 58l-14 26z" fill="#ffd23f"/><path d="M22 236c8 8 18 8 26 2l14-26c-10-2-24 2-34 6z" fill="#c99700"/>
+<ellipse cx="50" cy="204" rx="24" ry="18" fill="#4b515c"/></symbol></svg>
+<main>
+<style>
+#setup{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.art{position:relative;background:var(--pine);border-radius:32px;overflow:hidden;aspect-ratio:1/1.02}
+.art svg{position:absolute;inset:auto 4% -2% 4%;width:92%;height:88%}
+.art p{position:absolute;top:5%;left:6%;right:6%;background:#fff;color:var(--ink);padding:12px 16px;border-radius:18px 18px 18px 4px;z-index:1;font-size:clamp(15px,2vw,20px)}
+.lead{font-size:clamp(17px,2vw,21px);margin:14px 0 22px;max-width:34em}
+.tm{display:flex;gap:8px;margin-bottom:8px}.tm input{flex:1;padding:0 14px;background:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 20px;align-items:center}
+.row button[aria-pressed=true]{background:var(--pine);color:#fff}
+.ghost{background:var(--deep);color:#fff}.note{font-size:15px;margin-top:18px}
+@media(max-width:680px){#setup{grid-template-columns:minmax(0,1fr)}.art{aspect-ratio:1.5/1;order:-1}.art svg{height:78%}}
+</style>
+<section id="setup">
+<div><h1>Scam or legit?</h1><p class="lead">Look at the message, vote as a team, then find out who just lost their life savings to a raccoon.</p>
+<div id="teams"></div><button class="ghost" id="add">Add a team</button>
+<div class="row" id="lens" role="group" aria-label="Number of rounds"></div>
+<div class="row" id="modes" role="group" aria-label="What to include" style="margin-top:-8px"></div>
+<button class="go" id="start">Start the game</button>
+<p class="note"><span id="left"></span> <button class="ghost" id="reset" style="margin:6px 0 0 6px">Reset questions</button></p>
+<p class="note">1 point for a right answer. Each team gets one “All in” per game: 2 points if right, minus 1 if wrong. Every company and person here is made up. The tricks are real.</p></div>
+<div class="art"><p>Hello, this is your grandson. I need $4,000 in gift cards.</p><svg aria-label="A raccoon in a Santa hat on the phone"><use href="#coon"/></svg></div>
+</section>
+<style>
+#play{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:start}
+.top{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.tb{display:flex;gap:8px;flex:none}
+.ctx{grid-column:1/-1;background:var(--gold);color:var(--ink);border-radius:18px;padding:14px 20px 16px;font-weight:800;font-size:clamp(21px,2.8vw,32px);line-height:1.25;text-wrap:balance}.ctx span{display:block;font-size:16px;margin-bottom:3px}
+.dev{background:#17181c;padding:14px;border-radius:34px;color:var(--ink);box-shadow:0 14px 0 var(--deep)}
+.scr{background:#eef1f4;border-radius:22px;overflow:hidden;min-height:clamp(230px,34vw,400px);display:flex;flex-direction:column}
+.from{background:#fff;padding:14px 18px;font-weight:800;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.from span:last-child{color:#5a5f69;font-weight:600}
+.msg{margin:auto 0;padding:20px;font-size:clamp(19px,2.3vw,27px);line-height:1.4}
+.msg p{background:#fff;border-radius:20px 20px 20px 5px;padding:16px 20px;white-space:pre-line;overflow-wrap:anywhere}
+.call .scr{background:var(--pine)}.call .from{background:#083526;color:#fff}.call .from span:last-child{color:#cfe5dc}
+.paper{background:#7a4a23;border-radius:14px}.paper .scr,.paper .msg p{border-radius:3px;background:#fff}
+.doc .scr{background:#fff;min-height:0;font:400 17px/1.5 Arial,Helvetica,sans-serif}.doc.paper .scr{font-family:Georgia,"Times New Roman",serif}
+.hd{padding:16px 18px;border-bottom:1px solid #d5d9df;display:grid;gap:2px;overflow-wrap:anywhere}.hd b{font-size:20px}.ad{color:#50565f}
+.mail{background:#eceff3;padding:14px}.brand{color:#fff;font:700 24px/1.2 Arial,sans-serif;padding:16px 20px}
+.bd{background:#fff;padding:18px 20px}.bd p,.bd table,.file,.check{margin:0 0 12px}.bd h4{font-size:22px;line-height:1.2;margin:0 0 12px}.bd small{font-size:13px;color:#555;display:block}
+.bd table{width:100%;border-collapse:collapse}.bd td,.bd th{border-top:1px solid #cfd4db;padding:8px 0;text-align:left}.bd tr>:last-child{text-align:right;white-space:nowrap}
+.file{border:1px solid #b9c0ca;padding:12px 14px;font-weight:700}.check{border:2px solid #7d9c8c;background:#e6f1eb;padding:14px;display:grid;gap:6px}.sig{font:italic 24px/1.2 "Brush Script MT","Snell Roundhand",cursive}
+.pic{display:block;width:100%;height:auto}.lk{background:#1c56b0;color:#fff;border-radius:6px;font-family:Arial,sans-serif}.url{font-size:15px;color:#444;margin-top:8px!important;overflow-wrap:anywhere}
+.lh{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:20px 20px 14px;margin:0 0 4px;border-bottom:3px double #26334d;color:#26334d}.lh svg{width:54px;height:54px}.lh div{flex:1 1 150px}.lh b,.lh div span{display:block}.lh b{font-size:21px;line-height:1.15}.rf{font-size:15px}
+mark{background:#ffe27a;color:inherit;padding:1px 3px}mark sup{font:800 13px/1 Arial,sans-serif;background:#c4122f;color:#fff;border-radius:9px;padding:2px 6px;margin-left:3px;vertical-align:super}.good mark{background:#bdeccf}.good mark sup{background:#0c4a35}
+.tag{background:#17181c;color:#fff;font:600 14px/1.3 Nunito,sans-serif;text-align:center;padding:10px 0 0}.paper .tag{background:none}
+.ans ol{padding-left:1.3em;margin:12px 0}.ans li{margin-bottom:6px}
+.vote{background:var(--deep);border-radius:16px;padding:14px;margin-bottom:10px}
+.vote>div:first-child{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:20px;margin-bottom:8px;overflow-wrap:anywhere}
+.pick{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}.pick button{padding:10px 8px}
+.pick [aria-pressed=true]{background:var(--gold)}.pick button:last-child{background:transparent;color:#fff;border:2px solid #fff}.pick button:last-child[aria-pressed=true]{background:#fff;color:var(--ink)}
+.ans{border-radius:22px;padding:20px;margin-bottom:12px;background:var(--pine);position:relative;overflow:hidden}
+.ans.s{padding-right:120px}.ans.miss{background:#17181c}.hit{font-weight:800;font-size:21px;margin-bottom:10px}.res.ok{background:#bdeccf;color:#07301f}.res b{display:block;font-size:20px}.ans svg{position:absolute;right:-6px;bottom:-8px;width:130px;height:130px}
+.ans .big{font-size:clamp(40px,6vw,64px);color:var(--gold);margin-bottom:8px}.ans p+p{margin-top:10px}
+.res{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;background:var(--deep);border-radius:12px;margin-bottom:8px;font-weight:800}
+.full{width:100%;margin-top:6px}
+@media(max-width:680px){#play{grid-template-columns:minmax(0,1fr)}.scr{min-height:0}.msg{padding:14px}}
+</style>
+<section id="play" hidden></section>
+<style>
+#end .sc{display:grid;gap:10px;margin:22px 0}.bar{background:var(--deep);border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;font-size:24px;font-weight:800;gap:12px}
+.bar:first-child{background:var(--gold);color:var(--ink);font-size:32px}
+.miss-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-top:16px}.miss-l div{background:#fff;color:var(--ink);border-radius:16px;padding:16px 18px}.miss-l h3{font-size:20px;line-height:1.2;margin:0 0 4px}.miss-l p+p{margin-top:8px}.miss-l .who{color:var(--red);font-weight:800}
+.rules{background:var(--pine);border-radius:24px;padding:clamp(20px,3vw,36px);margin:26px 0}
+.rules ul{padding-left:1.2em;margin:14px 0;font-size:19px;columns:2 300px;column-gap:40px}.rules li{margin-bottom:10px;break-inside:avoid}
+</style>
+<section id="end" hidden></section>
+</main>
+<script>
+{
+const T='Text message',C='Phone call',E='Email',L='Letter',P='Computer pop-up',D='In person';
+// k kind, f from, c context, m message, s scam?, w why, t takeaway
+const em=(col,co,who,addr,sub,b)=>`<div class="hd"><b>${sub}</b><span>${who}</span><span class="ad">${addr}</span></div><div class="mail"><div class="brand" style="background:${col}">${co}</div><div class="bd">${b}</div></div>`;
+const le=(co,dept,ref,b)=>`<div class="lh"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="#26334d" stroke-width="3"/><circle cx="30" cy="30" r="21" fill="none" stroke="#26334d"/><path d="M14 40h32M18 36V26M26 36V26M34 36V26M42 36V26M13 24l17-10 17 10z" stroke="#26334d" stroke-width="3" fill="none"/></svg><div><b>${co}</b><span>${dept}</span></div><span class="rf">${ref}</span></div><div class="bd">${b}</div>`;
+const pic=(bg,b)=>`<svg class="pic" viewBox="0 0 400 210" aria-hidden="true"><rect width="400" height="210" fill="${bg}"/>${b}</svg>`;
+const man=(hair,coat,x)=>`<path d="M110 210c0-52 36-74 90-74s90 22 90 74z" fill="${coat}"/><path d="M180 116h40v30l-20 18-20-18z" fill="#d99f7c"/><ellipse cx="200" cy="86" rx="37" ry="45" fill="#eab592"/><path d="M160 84c-4-40 18-54 42-54s44 16 38 54c-6-18-14-26-28-28-20 4-42 2-52 28z" fill="${hair}"/><circle cx="186" cy="86" r="4"/><circle cx="214" cy="86" r="4"/><path d="M185 107q15 13 30 0" fill="#fff" stroke="#8a4b3a" stroke-width="2"/>${x}`;
+const play='<circle cx="352" cy="170" r="24" fill="#000" opacity=".6"/><path d="M345 158l19 12-19 12z" fill="#fff"/>';
+const pup=`<path d="M150 210c0-50 20-66 50-66s50 16 50 66z" fill="#c98a4b"/><ellipse cx="200" cy="104" rx="46" ry="42" fill="#d99a5b"/><path d="M158 78c-24 0-30 34-20 60 16 0 24-20 28-40zM242 78c24 0 30 34 20 60-16 0-24-20-28-40z" fill="#8d5526"/><ellipse cx="200" cy="122" rx="24" ry="18" fill="#f5dcbf"/><ellipse cx="200" cy="112" rx="9" ry="6"/><circle cx="182" cy="94" r="5"/><circle cx="218" cy="94" r="5"/>`;
+const SC={doc:pic('#9fd0dc',`<path d="M0 0h90v210H0z" fill="#7fb9c8"/>${man('#8b8f96','#fff','<path d="M176 146l24 44 24-44" fill="#5b86b0"/><path d="M160 150c-6 40 34 44 30 16" fill="none" stroke="#333a44" stroke-width="5"/>')}${play}`),
+rich:pic('#28344a',`<path d="M20 180l50-40 40 20 60-70 60 30 70-80 80-20" fill="none" stroke="#5fd08a" stroke-width="7"/>${man('#3a2a20','#15181f','<path d="M184 140l16 50 16-50" fill="#fff"/>')}${play}`),
+shop:pic('#f3c98b','<path d="M60 70h280v140H60z" fill="#8c4a3a"/><path d="M50 60h300l14 36H36z" fill="#2f6b57"/><path d="M84 112h110v70H84z" fill="#ffe9b8"/><path d="M230 112h66v98h-66z" fill="#5b2f24"/><path d="M112 126l14-6h26l14 6 10 20-12 5v24h-50v-24l-12-5z" fill="#c4122f"/><path d="M114 158h50" stroke="#fff" stroke-width="5" stroke-dasharray="6 5"/><path d="M238 128h50v24h-50z" fill="#fff"/><text x="263" y="145" text-anchor="middle" font-size="13" font-weight="700" font-family="Arial">Closing</text>'),
+dog:pic('#cfe3e6',`<path d="M0 176h400v34H0z" fill="#9aa9ae"/>${pup}<path d="M158 82q42-34 84 0l-4 14q-38-24-76 0z" fill="#fff"/>`),
+dog2:pic('#7fc4ee',`<ellipse cx="70" cy="50" rx="46" ry="16" fill="#fff"/><ellipse cx="330" cy="76" rx="50" ry="17" fill="#fff"/>${pup}<path d="M154 76q46-46 92 0l-4 10h-84z" fill="#5b3a20"/><circle cx="182" cy="92" r="15" fill="#d8f0ff" stroke="#333" stroke-width="5"/><circle cx="218" cy="92" r="15" fill="#d8f0ff" stroke="#333" stroke-width="5"/><path d="M90 180h220l-24 30H114z" fill="#c4122f"/>`)};
+const ad=(who,sub,pc,b,l)=>`<div class="hd"><b>${who}</b><span class="ad">${sub}</span></div>${pc}<div class="bd"><p>${b}</p>${l?'{{'+l+'}}':''}</div>`;
+const rich=h=>h.replace(/\[\[(\d)\|(.+?)\]\]/g,(m,n,x)=>S.open?`<mark>${x}<sup>${n}</sup></mark>`:x).replace(/\{\{(.+?)\|(.+?)\}\}/g,(m,l,u)=>`<button class="lk" id="peek">${l}</button><p class="url">${S.peek||S.open?'Goes to: <b>'+u+'</b>':'Tap the button to see where it goes. It won’t open.'}</p>`);
+const Q=[
+{k:T,f:'ParcelHop',c:'You have three packages on the way. Probably.',m:'Your package is on hold due to a missing house number. Pay the $0.30 redelivery fee today:\nparcelhop-redeliver.help/x9',s:1,w:'The 30 cents is bait. They want the card number you type in.',t:'Never use the link. Open the store’s own app or site and check the order there.'},
+{k:T,f:'Maple Street Pharmacy',c:'You asked for a refill yesterday.',m:'Your prescription is ready for pickup. We’re open until 9 PM. Reply STOP to opt out.',s:0,w:'You were expecting it, and it doesn’t ask for money, a link or information.',t:'Good signs: expected, specific, and wants nothing from you.'},
+{k:C,f:'Unknown number',c:'It sounds exactly like your grandkid. Crying.',a:1,m:'Grandpa? I wrecked the car and I’m in jail. Please don’t tell Mom. My lawyer is getting on the line, he needs $4,000 for bail.',s:1,w:'A few seconds of audio from social media can be enough to clone a voice. The secrecy is the giveaway.',t:'Hang up. Call the kid, or their parents, on a number you already have.'},
+{k:T,f:'Pastor Dan (new number)',c:'It’s Sunday afternoon.',m:'Hi, are you free? I’m stuck in a meeting and need 4 gift cards for a sick member. Scratch the backs and text me photos. I’ll pay you back. God bless.',s:1,w:'Gift cards are basically cash, and a photo of the back is all it takes to spend one.',t:'Anyone asking to be paid in gift cards is running a scam. Every time.'},
+{k:T,f:'Bluegoose Bank',c:'You’re at the register at Tire Barn. Your card just got declined.',m:'Did you attempt $214.80 at TIRE BARN? Reply YES or NO.',s:0,w:'It matches what you just did and only wants a yes or no. No link, no code, no phone number.',t:'Not sure? Call the number printed on the back of your card.'},
+{k:C,f:'Bluegoose Bank',c:'Caller ID says it’s your bank.',m:'This is the fraud department. Someone is draining your account right now. Read me the code we just texted you, and I’ll move your money to a safe account.',s:1,w:'Caller ID can be faked, and the code is the last thing they need to get in. Banks don’t have you move money to keep it “safe.”',t:'Hang up and call the number on your card.'},
+{k:P,f:'SECURITY CENTER',c:'You were looking up a chili recipe. An alarm is blaring.',m:'YOUR COMPUTER IS LOCKED. 47 VIRUSES FOUND.\nDo not turn off your computer. Call support now: 555-0142',s:1,w:'It’s just a web page with a loud noise. Real virus warnings don’t come with a phone number.',t:'Close the browser or restart the computer. Never let a stranger connect to it.'},
+{k:L,f:'IRS, by regular mail',c:'You filed your taxes a few months ago.',m:'We found a math error on your return and changed the amount due. This notice explains the change and how to disagree with it.',s:0,w:'Boring paper mail is how the IRS usually makes first contact. It explains your right to disagree.',t:'Letters can be faked too, so check the notice by going to irs.gov yourself.'},
+{k:C,f:'“Officer Daniels, IRS”',c:'You’re halfway through a sandwich.',m:'There is a warrant for your arrest. Officers arrive in 45 minutes unless you pay your back taxes with prepaid cards. Stay on the line.',s:1,w:'The IRS doesn’t call to threaten arrest or take prepaid cards. “Stay on the line” is there so you can’t ask anyone.',t:'Hang up. Finish your sandwich.'},
+{k:T,f:'Unknown number',c:'Your name is not Linda.',m:'Hi Linda! Still on for golf Saturday? ⛳\n\nOh, so sorry, wrong number! You seem really kind though. I’m Amy 😊',s:1,w:'The “wrong number” is the opener. Weeks of friendly chat later comes an amazing crypto investment.',t:'Don’t reply, not even to be polite. Delete and block.'},
+{k:T,f:'Flixaroo',c:'You just typed your password to log in on the new TV.',m:'Your Flixaroo code is 482913. Don’t share it with anyone. We will never call to ask for it.',s:0,w:'You asked for it by logging in, two seconds ago.',t:'A code you asked for is fine. A code that shows up on its own means someone has your password, so change it.'},
+{k:T,f:'Your buddy Ron',c:'A login code you didn’t ask for arrived a minute ago.',m:'Hey, I sent my login code to your phone by mistake 😅 can you text it back to me real quick?',s:1,w:'It’s your code, for your account. Ron got hacked, and now you’re next.',t:'Never pass along a login code. Call Ron and tell him.'},
+{k:T,f:'Lakeside Family Clinic',c:'You do have a checkup next week.',m:'Reminder: Dr. Patel, Tuesday at 10:15 AM. Reply C to confirm or call the office to reschedule.',s:0,w:'It matches a real appointment and asks for nothing private.',t:'If you didn’t have an appointment, you’d call the office on the number you already use.'},
+{k:T,f:'Toll Services',c:'You drove through a toll this summer. Maybe.',m:'FINAL NOTICE: unpaid toll of $6.99. Your license will be suspended TODAY. Pay now: tollpay-notice.top/pay',s:1,w:'Small amount, huge threat, today only. That mix is built to make you tap before you think.',t:'Go to the toll agency’s real website yourself and look up your plate.'},
+{k:E,f:'TechTurtle Billing',c:'You’ve never heard of TechTurtle.',s:1,
+d:em('#1f6f54','TechTurtle','TechTurtle Billing','[[1|techturtle.billing.dept.4471@fastmail.help]]','Your renewal invoice #TT-88213',`<h4>Thank you for your order</h4><p>[[2|Dear Valued Customer]],</p><p>Your protection plan has renewed. The charge will appear on your statement within 24 hours.</p><table><tr><td>Turtle Total Protection, 3 years</td><td>$379.99</td></tr><tr><td>Tax</td><td>$20.00</td></tr><tr><th>Total charged</th><th>$399.99</th></tr></table><p>Didn’t authorize this? [[3|Call our refund desk within 24 hours: 555-0199]]</p>`),
+n:['A billing department doesn’t email from an address like that.','They don’t know your name, because this went to a million people.','The phone number is the trap. The “refund” agent talks their way into your computer and bank.'],w:'There was no charge.',t:'Check your card statement. No charge there means nothing to refund.'},
+{k:T,f:'A famous country singer',c:'They messaged YOU. Out of everybody.',a:1,m:'Hey darlin, I saw your comment and felt a connection. My manager can’t know we’re talking. I just need $500 for your private fan card so we can meet.',s:1,w:'Secret romance plus a fee. They can send “proof” photos and videos too, all made with AI.',t:'Never send money to someone you haven’t met in person. Sorry about the wedding.'},
+{k:T,f:'Your airline’s app',c:'You’re at the airport, in the bar.',m:'Gate change: your flight to Denver now boards at B7, not B12. Boarding at 4:10 PM.',s:0,w:'It came through the app you installed, about the flight you’re on.',t:'Double-check on the airport board. Then run.'},
+{k:T,f:'Couch buyer',c:'You’re selling a couch for $400.',m:'I’ll take it! I mailed a check for $900 by mistake. Deposit it, keep $400 plus $50 for your trouble, and send the rest to my mover.',s:1,w:'The check bounces days after the bank shows the money. What you sent the “mover” is gone.',t:'Nobody overpays by accident. Don’t send money back from a check.'},
+{k:C,f:'“Medicare Benefits”',c:'Your back does hurt a little.',m:'Good news! You qualify for a back brace at no cost. I just need to verify your Medicare number to ship it today.',s:1,w:'Your number gets used to bill for things you never got. Medicare doesn’t cold-call to sell you things.',t:'Guard your Medicare number like a credit card.'},
+{k:T,f:'Unknown number',c:'You have a kid. They do break phones.',m:'Hi Dad, dropped my phone in the toilet 🙄 this is my new number. Can you pay a bill for me today? I’m locked out of my bank.',s:1,w:'Believable, a bit embarrassing, and suddenly about money.',t:'Call the old number. Or ask for the family code word.'},
+{k:D,f:'The kid next door',c:'He’s nine. He’s wearing a uniform. He’s with his mom.',m:'Would you like to buy some popcorn? It’s $25 for a small tin.',s:0,w:'Completely legit. The price is the crime.',t:'You will buy the popcorn. You always buy the popcorn.'},
+{k:E,f:'Your state’s .gov website',c:'You searched your own name on the official unclaimed property page.',m:'1 result: $63.18 from an old utility deposit. There is no fee to file a claim.',s:0,w:'States really do hold forgotten money, and searching and claiming is free. You went to them.',t:'If someone contacts you and wants a fee to release your money, that’s the scam version.'},
+{k:L,f:'Settlement Administrator',c:'You bought that brand of toaster. It did catch fire.',m:'You may be eligible for a payment of about $7.18 from a class action settlement. There is no cost to file.',s:0,w:'Real settlements look this dull and pay this little. No fee and no rush.',t:'Look the case up yourself before you fill out the form.'},
+{k:D,f:'Sticker on a parking meter',c:'You’re late and have no quarters.',m:'PAY HERE! Scan the QR code for fast, easy parking.\n(The sticker is a little crooked. There’s another one under it.)',s:1,w:'Someone stuck their code over the real one. It opens a fake payment page.',t:'Pay at the meter or in the city’s official app.'},
+{k:T,f:'“Recruiter Jessica”',c:'You’re retired.',m:'Congratulations! Earn $400 a day from home just by liking videos. No experience needed. Reply YES to start today!',s:1,w:'They pay you a little at first, then ask for a “deposit” to unlock the bigger tasks.',t:'A job that asks you to pay in isn’t a job.'},
+{k:C,f:'“Your son” on video',c:'It’s his face and his voice. You ask for the family code word.',a:1,m:'Dad, there’s no time for that! I’m at the airport, they’re holding my passport. Just wire the money!',s:1,w:'Face and voice can both be faked live now. Dodging the code word told you everything.',t:'No code word, no money. Hang up and call him back.'},
+{k:T,f:'QuickCart Delivery',c:'You ordered dog food on Monday.',m:'Delivered: your order was left on the front porch at 2:14 PM.',s:0,w:'You ordered it, and it’s only telling you where it is.',t:'The proof is on the porch.'},
+{k:E,f:'Flixaroo',c:'You do have a Flixaroo account.',s:1,
+d:em('#6a1fb5','Flixaroo','Flixaroo','[[1|billing@flixaroo-accounts.help]]','Action needed: your payment was declined',`<h4>We couldn’t process your payment</h4><p>[[2|Hello Customer]],</p><p>Your membership is on hold. [[3|Update your payment details within 24 hours]] or your account and watch history will be permanently deleted.</p>{{Update payment|flixaroo.member-update.help/pay}}<p>The Flixaroo Team</p>`),
+n:['Flixaroo’s site is flixaroo.com. This is a different address with the name stuck in it.','Your real account knows your name.','A deadline and a threat, so you’ll tap before you look.'],w:'The design is a perfect copy. The addresses aren’t. In a link, what counts is the part just before the first slash: member-update.help.',t:'Open the app yourself. If there’s a payment problem, it’ll say so there.'},
+{k:E,f:'Bill Harmon',c:'You used to work with Bill.',s:1,
+d:em('#2b5fb8','SheetShare','Bill Harmon via SheetShare','[[1|no-reply@sheetshare-docs.top]]','Bill shared “Christmas bonus list” with you',`<h4>Bill Harmon shared a file with you</h4><p>[[2|“Did you see what everyone got?? Don’t forward this.”]]</p><div class="file">Christmas bonus list.xlsx</div>{{Open file|sheetshare-docs.top/signin?doc=bonus}}<p>[[3|You’ll need to enter your email password to view this file.]]</p>`),
+n:['Look at the sender’s address, not the name. Anyone can type “Bill Harmon.”','Juicy gossip is bait. It’s supposed to make you click before you think.','A shared file never needs your email password.'],w:'It’s a fake sign-in page waiting to grab your password.',t:'Call or text Bill and ask if he sent it.'},
+{k:L,f:'County court',c:'You don’t remember any jury summons.',s:1,
+d:le('Marmot County Court','Office of the Jury Commissioner','Case No. 26-JD-04417',`<h4>Notice of failure to appear</h4><p>Pat Miller,</p><p>Records show you failed to report for jury duty on December 3. [[1|A warrant has been issued for your arrest.]]</p><p>To clear this warrant, you must pay a bond of $1,250 today. [[2|Payment is accepted at any Bitcoin kiosk using the code below.]]</p><div class="file">Bond code 7741-MC-0093</div><p>[[3|Do not discuss this matter with anyone, including your bank.]]</p><p class="sig">R. Halvorsen</p><p>Deputy Clerk</p>`),
+n:['Courts don’t offer to cancel an arrest if you pay today.','No court or government office takes payment in Bitcoin.','They only say this because your bank would tell you it’s a scam.'],w:'The seal and case number look official. Anyone with a printer can make those.',t:'Look up the clerk’s number yourself and ask.'},
+{k:L,f:'International Prize Board',c:'You never entered a contest.',s:1,
+d:le('International Prize Board','Winner Notification Division','Claim No. 9-0027-WIN',`<h4>Congratulations, Pat Miller</h4><p>[[1|Your name was drawn for second prize: $850,000.]]</p><p>A check for $3,950 is enclosed to help you cover taxes. [[2|Deposit it, then wire $3,600 to our tax agent within 48 hours]] and your prize will be released.</p><div class="check"><span>Pay to the order of <b>Pat Miller</b></span><b>$3,950.00</b><span>Three thousand nine hundred fifty and 00/100</span><span class="sig">D. Whitcombe</span></div><p>[[3|Keep your award confidential until it is paid.]]</p>`),
+n:['You can’t win a contest you didn’t enter.','The check is fake. It bounces later, and the bank wants the $3,600 back from you.','Secrecy again. It keeps your family from stopping you.'],w:'A real prize never costs you money to collect.',t:'Paying to get a prize means there’s no prize.'},
+{k:L,f:'Property Records Office',c:'You own your home.',s:1,
+d:le('Property Records Office','Document Processing Division','Property ID 0048-221-R',`<h4>Recorded deed notice</h4><p>Pat Miller, 14 Larkspur Lane</p><p>Our records show a deed was recorded for this property. It is recommended that all owners keep a certified copy.</p><table><tr><td>Document processing</td><td>[[1|$119.00]]</td></tr><tr><th>Please respond by</th><th>[[2|January 4]]</th></tr></table><p>Detach and return with your payment.</p><small>[[3|This company is not affiliated with any government agency. This is a solicitation. You are not obligated to pay.]]</small>`),
+n:['Counties usually charge only a few dollars for a copy of a deed.','There’s no real deadline. You already own the house.','There it is, in the tiny print.'],w:'It’s dressed up as a government bill to sell you something nearly free. The details are right because property records are public.',t:'Read the small print first, then call the county if you want a copy.'},
+{k:E,f:'Bluegoose Bank',c:'You bank at Bluegoose.',s:1,
+d:em('#0b4f8a','Bluegoose Bank','Bluegoose Bank Security','[[1|security@b1uegoosebank.com]]','Unusual sign-in to your account',`<h4>New sign-in from Moscow</h4><p>Dear Pat Miller,</p><p>We noticed a sign-in from a new device today at 6:12 AM. If this wasn’t you, secure your account now.</p>{{Secure my account|b1uegoosebank.com/verify}}<p>[[2|Have your card number, PIN and Social Security number ready.]]</p>`),
+n:['Look closely: that’s the number 1, not the letter L. b1uegoose.','A bank never needs your PIN, and never asks for all of that at once.'],w:'This is the hard one. It has your name, good spelling and a believable story.',t:'Don’t use the button. Open the bank’s app or call the number on your card.'},
+{k:E,f:'Flixaroo',c:'You clicked “Forgot password” a minute ago.',s:0,
+d:em('#6a1fb5','Flixaroo','Flixaroo','[[1|account@flixaroo.com]]','Reset your password',`<h4>Reset your password</h4><p>Hi Pat,</p><p>[[2|We got a request to reset your password.]] This link works for 30 minutes.</p>{{Choose a new password|flixaroo.com/reset}}<p>[[3|Didn’t ask for this? You can ignore this email and nothing will change.]]</p>`),
+n:['It’s the company’s real address.','You just asked for it.','No threat. Doing nothing is fine.'],w:'You started it, and the link goes to the real site.',t:'If you didn’t ask for a reset, don’t click it.'},
+{k:E,f:'Bluegoose Bank',c:'You bank at Bluegoose. It’s the end of the month.',s:0,
+d:em('#0b4f8a','Bluegoose Bank','Bluegoose Bank','statements@bluegoosebank.com','Your December statement is ready',`<h4>Your statement is ready</h4><p>Hi Pat,</p><p>Your statement for the checking account [[1|ending in 2207]] is ready to view.</p><p>[[2|Sign in the way you normally do. We don’t put sign-in links in our emails.]]</p>`),
+n:['It knows which account is yours.','It sends you to the real site on your own, so there’s nothing to fake.'],w:'Right account, right time of month, no link and no rush.',t:'Going to the site yourself is always the safe way in.'},
+{k:L,f:'Marmot Valley Electric',c:'This is your power company. It comes every month.',s:0,
+d:le('Marmot Valley Electric','Monthly statement','[[1|Account 55-20817]]',`<h4>Your December bill</h4><p>Pat Miller, 14 Larkspur Lane</p><table><tr><td>Last payment, thank you</td><td>$128.40</td></tr><tr><td>Electricity, 1,012 kWh</td><td>[[2|$141.68]]</td></tr><tr><th>Due January 18</th><th>$141.68</th></tr></table><p>[[3|Pay online, by mail, by phone or at our office.]]</p>`),
+n:['Matches the account number on your last bill.','A normal amount for winter.','Ordinary ways to pay, and weeks to do it.'],w:'It’s a power bill. Sorry.',t:'A sudden call saying they’ll cut your power in an hour is the scam version.'},
+{k:L,f:'Lakeside Family Clinic',c:'You’re a patient there. It sounds alarming.',s:0,
+d:le('Lakeside Family Clinic','Privacy Office','Notice of data breach',`<h4>What happened</h4><p>Dear Pat Miller,</p><p>In October, someone gained access to a system holding patient names and birth dates. Yours may have been included.</p><h4>What you can do</h4><p>We’re offering [[1|12 months of credit monitoring at no cost]]. Enrollment is optional and [[2|open until March 31]].</p><p>[[3|You can also freeze your credit for free with each credit bureau.]]</p>`),
+n:['They’re offering something free, not asking for payment.','Months to decide, not minutes.','It points you to help that doesn’t involve them at all.'],w:'Companies really do have to send these letters, and they look scary.',t:'Call the clinic on its usual number to confirm, then freeze your credit.'},
+{a:1,k:P,f:'AI search',c:'You want to cancel Flixaroo, so you ask an AI for the phone number.',s:1,
+d:`<div class="hd"><span class="ad">You asked</span><b>Flixaroo customer service phone number</b></div><div class="mail"><div class="bd"><h4>AI answer</h4><p>You can reach Flixaroo support 24/7 at [[1|555-0177]]. An agent can cancel your membership or process a refund.</p><p>[[2|Have your card and email password ready to speed up your call.]]</p><small>[[3|Sources: flixaroo-help-number.blog, a PDF, a forum post]]</small></div></div>`,
+n:['Scammers fill the web with fake numbers so an AI will repeat them.','Real support never needs your email password.','None of the sources is Flixaroo.'],w:'The AI isn’t in on it. It got fooled, then passed the scam along to you.',t:'Get phone numbers from the company’s own site or app, your bill, or the back of your card.'},
+{a:1,k:P,f:'Video ad',c:'This doctor is on TV every morning. You trust him.',s:1,
+d:ad('Healthy Living Daily','[[1|Sponsored]]',SC.doc,'“I’ve kept quiet long enough. [[2|These gummies reversed memory loss in 9 days]], and drug companies want this video taken down.”','Get 80% off, today only|memory-gummies.shop/tv-doctor'),
+n:['Anyone can buy an ad. Being on your screen doesn’t mean someone checked it.','Miracle cure plus “they don’t want you to know.” That pair is always a sales pitch.'],w:'It’s a deepfake: a real person’s face and voice made to say new words. The doctor may not even know it exists.',t:'Don’t try to spot a glitch, because there may not be one. Ask your own doctor.'},
+{a:1,k:P,f:'Video ad',c:'A famous billionaire is talking right into the camera.',s:1,
+d:ad('Quantum Wealth Club','Sponsored',SC.rich,'“My new AI trades for you while you sleep. [[1|Put in $250 and make $4,000 a month, guaranteed.]] [[2|Only 14 spots left.]]”','Claim my spot|quantum-wealth-ai.top/join'),
+n:['Nobody can guarantee investment returns. Not even a robot.','There are always 14 spots left.'],w:'The video is fake, and so is the account balance they’ll show you going up. When you try to withdraw, there’s a “tax” to pay first.',t:'“Guaranteed” plus “AI” plus “hurry” means keep your wallet shut.'},
+{a:1,k:P,f:'Shop ad',c:'You have a soft spot for small businesses.',s:1,
+d:ad('Maple and Ivy Knits','Sponsored',SC.shop,'After 41 years, Grandma Ivy is [[1|closing her little shop forever.]] Every sweater is hand-knit. [[2|Everything 80% off]] until it’s gone. Thank you for the memories.','Shop the final sale|maple-ivy-farewell.shop'),
+n:['The same goodbye story runs under dozens of different shop names.','Eighty percent off something handmade doesn’t add up.'],w:'Ivy is an AI picture. There’s no shop, and what arrives is a cheap sweater from a warehouse, if anything arrives.',t:'Search the shop’s name plus “reviews” or “scam” before you buy.'},
+{a:1,k:T,f:'Unknown number',c:'You posted that your dog Biscuit is missing.',s:1,
+d:ad('Unknown number','Text message with photo',SC.dog,'We have Biscuit! He was hit by a car and [[1|needs surgery right now.]] The vet won’t start until it’s paid. [[2|Send $900 by payment app]] and we’ll save him.',''),
+n:['They’re rushing you while you’re scared.','A real vet will talk to you on the phone and take payment at the front desk.'],w:'They took the photo from your lost dog post and had AI put him on an exam table.',t:'Ask which vet, look up the number yourself, and call.'},
+{a:1,k:T,f:'Unknown number',c:'Your daughter is in the kitchen. You can hear her.',m:'We have your daughter. Look at the photo. Send $5,000 in the next 20 minutes. Do not call anyone.',s:1,w:'AI can turn a social media photo into fake “proof.” It’s meant to scare you out of checking.',t:'Check first: call her, or whoever she’s with. If you can’t reach her, call 911.'},
+{a:1,k:E,f:'Ron Decker',c:'Ron is your fishing buddy. You really did go to Pine Lake.',s:1,
+d:em('#33636b','PhotoNest','Ron Decker','[[1|ron.decker.photos@mailbox-share.top]]','Pine Lake pics!!',`<p>Hey Pat,</p><p>[[2|Still laughing about you dropping the net at Pine Lake in September.]] Finally got the pictures off my camera. The one of you with the bass is a keeper.</p>{{See the photos|photonest.view-album.top/signin}}<p>[[3|You might have to sign in with your email to see them.]]</p><p>Say hi to Linda,<br>Ron</p>`),
+n:['Not Ron’s usual address.','All of this came from Ron’s public posts. AI can read them and write a personal email in seconds.','There’s the trap: a fake sign-in page.'],w:'Scam emails used to have bad spelling and no details. Now they can sound just like your friend.',t:'Knowing things about you isn’t proof. Text Ron at his usual number.'},
+{a:1,k:C,f:'Lakeside Family Clinic',c:'You have a checkup Tuesday. The voice is clearly a robot.',m:'Hi, this is the automated assistant for Lakeside Family Clinic, calling to confirm your visit Tuesday at 10:15. Say “yes” to confirm, or call our office to make a change.',s:0,w:'Plenty of real offices use AI voices now. This one told you what it was and only asked about a visit you already have.',t:'A robot voice isn’t the red flag. Asking for money, codes or personal numbers is.'},
+{a:1,k:C,f:'Your grandkid',c:'Sounds stressed. You ask for the family code word.',m:'Ugh, fine. “Pineapple gravy.” My car died at the grocery store. Can you come get me?',s:0,w:'They knew the code word, and they want a ride, not a wire transfer.',t:'This is why you pick a code word. Now go get the kid.'},
+{a:1,k:T,f:'Your cousin Dale',c:'It came from Dale’s usual number, in the family group chat.',s:0,
+d:ad('Family group chat','Dale',SC.dog2,'[[1|Made this with AI lol.]] Biscuit finally got his pilot’s license',''),
+n:['He told you it’s AI.'],w:'The picture is fake, but it’s not a scam. Nobody wants anything from you, except maybe a laugh.',t:'Fake doesn’t always mean scam. Ask what they want you to do next.'}
+];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let names=['Team Dad','Team Kids'];try{const n=JSON.parse(localStorage.getItem('sol-names'));if(Array.isArray(n)&&n.length)names=n.slice(0,6).map(String)}catch(e){}
+let S={v:'setup',len:10,teams:names.map(n=>({n})),deck:[],i:0,open:false,seen:[]};
+try{const n=JSON.parse(localStorage.getItem('sol-seen'));if(Array.isArray(n))S.seen=n.filter(i=>Number.isInteger(i)&&i>=0&&i<Q.length)}catch(e){}
+const hot=window.claude&&window.claude.hot;
+const sh=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const inMode=()=>Q.map((q,i)=>i).filter(i=>S.mode==='doc'?Q[i].d:S.mode==='ai'?Q[i].a:true);
+const fresh=()=>inMode().filter(i=>!S.seen.includes(i));
+// pick n spread evenly over legit/scam, AI and mockup groups
+function spread(ids,n){const g=i=>(Q[i].s?4:0)+(Q[i].a?2:0)+(Q[i].d?1:0),o=sh(ids).sort((x,y)=>g(x)-g(y)),u=Math.random();
+  return n>=o.length?o:Array.from({length:n},(_,i)=>o[Math.floor((i+u)*o.length/n)])}
+// no repeats until every question in the mode has been used, then a new cycle starts
+function deal(){
+  const pool=inMode(),n=Math.min(S.len,pool.length),f=fresh();let out=spread(f,Math.min(n,f.length));
+  if(out.length<n){const rest=pool.filter(i=>!out.includes(i)),old=rest.filter(i=>!S.deck.includes(i)),k=n-out.length;
+    const more=spread(old,Math.min(k,old.length));out=[...out,...more,...spread(rest.filter(i=>!more.includes(i)),k-more.length)];
+    S.seen=S.seen.filter(i=>!pool.includes(i))}
+  S.deck=sh(out);S.seen=[...new Set([...S.seen,...out])];saveSeen()}
+function saveSeen(){try{localStorage.setItem('sol-seen',JSON.stringify(S.seen))}catch(e){}}
+const leftText=()=>{const n=fresh().length;return n?n+(n===1?' question':' questions')+' you haven’t seen yet.':'You’ve seen them all, so the next game starts over.'};
+const label=t=>t.n.trim()||'Mystery team';
+function begin(){S.teams.forEach(t=>Object.assign(t,{p:0,vote:null,all:false,used:false,d:0}));
+  try{localStorage.setItem('sol-names',JSON.stringify(S.teams.map(t=>t.n)))}catch(e){}
+  deal();S.i=0;S.peek=false;S.log=[];S.open=false;S.v='play';draw();scrollTo(0,0)}
+let mute=false,ac=null,rolling=0;try{mute=localStorage.getItem('sol-mute')==='1'}catch(e){}
+function tone(f,at,len,type='triangle',vol=.2,to=f){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+len);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.02)}
+function hiss(at,len,vol,freq){const n=Math.ceil(ac.sampleRate*len),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const x=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();x.buffer=b;q.type='bandpass';q.frequency.value=freq;g.gain.value=vol;x.connect(q).connect(g).connect(ac.destination);x.start(ac.currentTime+at)}
+const FX={
+  roll(){for(let i=0;i<26;i++)hiss(i*.046,.06,.15+i*.018,240);hiss(1.2,.5,.5,5200)},
+  cheer(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,i>2?.6:.2));for(let i=0;i<60;i++)hiss(.2+Math.random()*1.1,.035,.22,1300+Math.random()*1500)},
+  cackle(){[620,560,600,520,560,460,500,400,340].forEach((f,i)=>tone(f,i*.12,.1,'sawtooth',.13,f*.68))},
+  aww(){[392,370,349,311].forEach((f,i)=>tone(f,i*.27,i>2?.8:.25,'sawtooth',.11,i>2?285:f))},
+  win(){[523,523,523,698,880,1047].forEach((f,i)=>tone(f,[0,.12,.24,.36,.54,.72][i],i>4?.9:.18,'square',.09));for(let i=0;i<90;i++)hiss(.6+Math.random()*1.6,.035,.22,1300+Math.random()*1500)}};
+function fx(k){if(mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();FX[k]()}catch(e){}}
+function reveal(){
+  const a=Q[S.deck[S.i]].s;S.teams.forEach(t=>{const ok=t.vote===a;t.d=ok?(t.all?2:1):(t.all?-1:0);t.p+=t.d;if(t.all)t.used=true});
+  const bad=S.teams.filter(t=>t.vote!==a);if(bad.length)(S.log=S.log||[]).push({q:S.deck[S.i],who:bad.map(label)});
+  S.open=true;fx(bad.length<S.teams.length?'cheer':a?'cackle':'aww');draw();
+  if(innerWidth<=680)document.querySelector('.ans').scrollIntoView({block:'center'})}
+function hush(){try{speechSynthesis.cancel()}catch(e){}}
+function draw(){
+  const f=document.activeElement&&document.activeElement.id;
+  for(const v of['setup','play','end'])$(v).hidden=S.v!==v;
+  if(S.v==='setup'){
+    $('teams').innerHTML=S.teams.map((t,i)=>`<div class="tm"><input id="n${i}" maxlength="24" aria-label="Team ${i+1} name" value="${esc(t.n)}">${S.teams.length>1?`<button class="ghost" id="x${i}" aria-label="Remove team ${i+1}">Remove</button>`:''}</div>`).join('');
+    $('add').hidden=S.teams.length>5;
+    $('lens').innerHTML=[5,10,15].map(n=>`<button id="l${n}" aria-pressed="${S.len===n}">${n} rounds</button>`).join('');
+  }
+  if(S.v==='setup')$('modes').innerHTML=[['mix','Everything'],['doc','Mockups only'],['ai','AI scams']].map(([k,l])=>`<button id="d${k}" aria-pressed="${(S.mode||'mix')===k}">${l}</button>`).join('');
+  if(S.v==='setup'){$('left').textContent=leftText();$('reset').hidden=!S.seen.length}
+  if(S.v==='play'){
+    const q=Q[S.deck[S.i]],last=S.i===S.deck.length-1,cls=q.d?'doc '+(q.k===L?'paper ':'')+(S.open&&!q.s?'good':''):q.k===C?'call':q.k===L||q.k===D?'paper':'';
+    const won=S.teams.filter(t=>t.vote===q.s),talk=q.k===C&&'speechSynthesis'in window;
+    $('play').innerHTML=`<div class="top"><h2>Round ${S.i+1} of ${S.deck.length}</h2><div class="tb"><button class="ghost" id="mute" aria-pressed="${!mute}">Sound ${mute?'off':'on'}</button><button class="ghost" id="quit">End game</button></div></div>
+    <p class="ctx"><span>${q.d?'The situation: you’re Pat Miller':'The situation'}</span>${q.c}</p>
+    <div><div class="dev ${cls}"><div class="scr">${q.d?rich(q.d):`<div class="from"><span>${q.f}</span><span>${q.k}</span></div><div class="msg"><p>${q.m}</p></div>`}</div>${q.d?'<div class="tag">Game example. Not a real company.</div>':''}</div>${talk?'<button id="say" style="margin-top:28px">Play the call out loud</button>':''}</div>
+    <div>${S.open?`<div class="ans ${q.s?'s':''} ${won.length?'':'miss'}" aria-live="polite"><div class="big">${q.s?'Scam!':'Legit!'}</div><p class="hit">${won.length?(won.length===S.teams.length&&won.length>1?'Everyone':won.map(t=>esc(label(t))).join(' and '))+(q.s?' caught it!':' got it right!'):q.s?'The raccoon fooled everybody.':'Nobody got it. This one was real.'}</p><p>${q.w}</p>${q.n?'<ol>'+q.n.map(x=>`<li>${x}</li>`).join('')+'</ol>':''}<p><b>${q.t}</b></p>${q.s?'<svg aria-hidden="true"><use href="#coon"/></svg>':''}</div>
+      ${S.teams.map(t=>`<div class="res ${t.vote===q.s?'ok':''}"><span><b>${t.vote===q.s?'✓ Right':'✗ Wrong'}</b>${esc(label(t))} said ${t.vote?'scam':'legit'}${t.all?', all in':''}</span><span>${t.d>0?'+':''}${t.d}, total ${t.p}</span></div>`).join('')}
+      <button class="go full" id="next">${last?'See who won':'Next one'}</button>`
+    :`${S.teams.map((t,i)=>`<div class="vote"><div><span>${esc(label(t))}</span><span>${t.p}</span></div><div class="pick"><button id="s${i}" aria-pressed="${t.vote===1}">Scam</button><button id="g${i}" aria-pressed="${t.vote===0}">Legit</button><button id="a${i}" aria-pressed="${t.all}" ${t.used?'disabled':''}>${t.used?'Used':'All in'}</button></div></div>`).join('')}
+      <button class="go full" id="show" ${S.teams.some(t=>t.vote==null)?'disabled':''}>${S.teams.some(t=>t.vote==null)?'Waiting for votes':'Reveal the answer'}</button>`}</div>`;
+  }
+  if(S.v==='end'){
+    const r=[...S.teams].sort((a,b)=>b.p-a.p),tie=r.length>1&&r[0].p===r[1].p;
+    $('end').innerHTML=`<h1>${tie?'It’s a tie!':esc(label(r[0]))+(r.length>1?' wins!':' finished!')}</h1><div class="sc">${r.map(t=>`<div class="bar"><span>${esc(label(t))}</span><span>${t.p}</span></div>`).join('')}</div>
+    <div class="row"><button class="go" id="again">Play again</button><button class="ghost" id="edit">Change teams</button><span>${leftText()}</span></div>
+    ${(S.log||[]).length?`<h2>What fooled us</h2><div class="miss-l">${S.log.map(m=>{const q=Q[m.q];return `<div><h3>${q.f}: ${q.s?'scam':'legit'}</h3><p class="who">Fooled ${m.who.map(esc).join(' and ')}</p><p>${q.c}</p><p><b>${q.t}</b></p></div>`}).join('')}</div>`:''}
+    <div class="rules"><h2>Before anyone leaves the table</h2><ul><li><b>Pick a family code word.</b> Say it out loud, don’t text it. No code word, no money.</li><li><b>Urgent, secret and about money?</b> It’s a scam.</li><li><b>Hang up and call back</b> on a number you already have. Faces and voices can be faked.</li><li><b>Never read a login code</b> to anyone who contacts you.</li><li><b>No gift cards, crypto or wires</b> to fix a “problem.”</li><li><b>If it happens, call family right away.</b> No teasing. Then call the bank, since speed helps get money back.</li></ul>
+    <p>In the US, report scams at <a style="color:var(--gold)" href="https://reportfraud.ftc.gov">reportfraud.ftc.gov</a>. If someone has your personal information, go to <a style="color:var(--gold)" href="https://www.identitytheft.gov">identitytheft.gov</a>.</p></div>`;
+  }
+  if(f&&$(f))$(f).focus({preventScroll:true});
+}
+document.addEventListener('input',e=>{const m=/^n(\d)$/.exec(e.target.id);if(m)S.teams[m[1]].n=e.target.value});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled||(rolling&&!['quit','mute'].includes(b.id)))return;const id=b.id,m=/^([xsga])(\d)$/.exec(id),t=m&&S.teams[m[2]];
+  if(id==='say'){hush();try{const u=new SpeechSynthesisUtterance(Q[S.deck[S.i]].m);speechSynthesis.speak(u)}catch(x){}return}
+  if(id==='add')S.teams.push({n:'Team '+(S.teams.length+1)});
+  else if(/^l\d+$/.test(id))S.len=+id.slice(1);
+  else if(id==='peek')S.peek=true;
+  else if(/^d(mix|doc|ai)$/.test(id))S.mode=id.slice(1);
+  else if(id==='start'||id==='again')return begin();
+  else if(id==='edit')S.v='setup';
+  else if(id==='reset'){S.seen=[];saveSeen()}
+  else if(id==='quit'){hush();clearTimeout(rolling);rolling=0;const un=S.deck.slice(S.i+1);S.seen=S.seen.filter(i=>!un.includes(i));saveSeen();S.v='end'}
+  else if(id==='mute'){mute=!mute;try{localStorage.setItem('sol-mute',mute?'1':'0')}catch(x){}b.textContent='Sound '+(mute?'off':'on');b.setAttribute('aria-pressed',!mute);if(!mute)fx('cheer');return}
+  else if(m&&m[1]==='x')S.teams.splice(m[2],1);
+  else if(m&&m[1]==='s')t.vote=1;
+  else if(m&&m[1]==='g')t.vote=0;
+  else if(m&&m[1]==='a')t.all=!t.all;
+  else if(id==='show'){hush();if(mute)return reveal();fx('roll');rolling=setTimeout(()=>{rolling=0;reveal()},1250);b.textContent='Drumroll…';b.disabled=true;return}
+  else if(id==='next'){hush();S.peek=false;S.teams.forEach(t=>{t.vote=null;t.all=false});S.open=false;if(++S.i>=S.deck.length){S.v='end';fx('win')}}
+  else return;
+  draw();if(['next','quit','edit'].includes(id))scrollTo(0,0);
+});
+if(hot&&hot.snapshot)hot.snapshot(()=>S);
+const boot=d=>{if(d&&d.v&&Array.isArray(d.teams))S=d;draw()};
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+}
+</script>
+</body></html>
