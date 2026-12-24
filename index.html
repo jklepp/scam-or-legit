@@ -92,6 +92,7 @@ main{max-width:1200px;margin:auto;padding:clamp(18px,3vw,40px) max(16px,4vw)}
 .bd table{width:100%;border-collapse:collapse}.bd td,.bd th{border-top:1px solid #cfd4db;padding:8px 0;text-align:left}.bd tr>:last-child{text-align:right;white-space:nowrap}
 .file{border:1px solid #b9c0ca;padding:12px 14px;font-weight:700}.check{border:2px solid #7d9c8c;background:#e6f1eb;padding:14px;display:grid;gap:6px}.sig{font:italic 24px/1.2 "Brush Script MT","Snell Roundhand",cursive}
 .pic{display:block;width:100%;height:auto}.lk{background:#1c56b0;color:#fff;border-radius:6px;font-family:Arial,sans-serif}.url{font-size:15px;color:#444;margin-top:8px!important;overflow-wrap:anywhere}
+.lk{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.lk:hover{background:#123f85}.lk.tl{background:none;color:#1c56b0;text-decoration:underline;padding:6px 0;font-size:18px;overflow-wrap:anywhere;text-align:left}.url{min-height:46px}.url.tip{display:inline-block;background:#fffbe6;border:1px solid #8b8f96;box-shadow:0 3px 8px #0003;color:#111;padding:9px 12px;font-size:17px;min-height:0}.url em{font-style:normal;font-weight:700;background:#ffe27a;padding:1px 4px}.good .url em{background:#bdeccf}
 .lh{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:20px 20px 14px;margin:0 0 4px;border-bottom:3px double #26334d;color:#26334d}.lh svg{width:54px;height:54px}.lh div{flex:1 1 150px}.lh b,.lh div span{display:block}.lh b{font-size:21px;line-height:1.15}.rf{font-size:15px}
 mark{background:#ffe27a;color:inherit;padding:1px 3px}mark sup{font:800 13px/1 Arial,sans-serif;background:#c4122f;color:#fff;border-radius:9px;padding:2px 6px;margin-left:3px;vertical-align:super}.good mark{background:#bdeccf}.good mark sup{background:#0c4a35}
 .tag{background:#17181c;color:#fff;font:600 14px/1.3 Nunito,sans-serif;text-align:center;padding:10px 0 0}.paper .tag{background:none}
@@ -139,7 +140,10 @@ truck:pic('#bcd9e8','<path d="M0 160h400v50H0z" fill="#8b9a6b"/><path d="M50 160
 dog:pic('#cfe3e6',`<path d="M0 176h400v34H0z" fill="#9aa9ae"/>${pup}<path d="M158 82q42-34 84 0l-4 14q-38-24-76 0z" fill="#fff"/>`),
 dog2:pic('#7fc4ee',`<ellipse cx="70" cy="50" rx="46" ry="16" fill="#fff"/><ellipse cx="330" cy="76" rx="50" ry="17" fill="#fff"/>${pup}<path d="M154 76q46-46 92 0l-4 10h-84z" fill="#5b3a20"/><circle cx="182" cy="92" r="15" fill="#d8f0ff" stroke="#333" stroke-width="5"/><circle cx="218" cy="92" r="15" fill="#d8f0ff" stroke="#333" stroke-width="5"/><path d="M90 180h220l-24 30H114z" fill="#c4122f"/>`)};
 const ad=(who,sub,pc,b,l)=>`<div class="hd"><b>${who}</b><span class="ad">${sub}</span></div>${pc}<div class="bd"><p>${b}</p>${l?'{{'+l+'}}':''}</div>`;
-const rich=h=>h.replace(/\[\[(\d)\|(.+?)\]\]/g,(m,n,x)=>S.open?`<mark>${x}<sup>${n}</sup></mark>`:x).replace(/\{\{(.+?)\|(.+?)\}\}/g,(m,l,u)=>`<button class="lk" id="peek">${l}</button><p class="url">${S.peek||S.open?'Goes to: <b>'+u+'</b>':'Tap the button to see where it goes. It won’t open.'}</p>`);
+// the part of an address that says whose site it is: the last two pieces before the first slash
+const urlText=u=>{if(S.open){const h=u.split('/')[0],d=h.split('.').slice(-2).join('.');return 'Really goes to: '+h.slice(0,h.length-d.length)+'<em>'+d+'</em>'+u.slice(h.length)}
+  return S.peek?'<b>'+u+'</b>'+(S.clk?'<br>Careful. In real life, that click would have opened it.':''):S.clk?'Careful. In real life, that would have opened it. Hover first, or press and hold on a phone.':'Hover over the link to see where it goes. On a phone, press and hold.'};
+const rich=h=>h.replace(/\[\[(\d)\|(.+?)\]\]/g,(m,n,x)=>S.open?`<mark>${x}<sup>${n}</sup></mark>`:x).replace(/\{\{(.+?)\|(.+?)\}\}/g,(m,l,u)=>`<button class="lk ${/\.com/.test(l)?'tl':''}" id="peek" data-u="${u}" aria-describedby="url">${l}</button><p class="url ${S.peek||S.open?'tip':''}" id="url">${urlText(u)}</p>`);
 const Q=[
 {k:T,f:'ParcelHop',c:'You have three packages on the way. Probably.',m:'Your package is on hold due to a missing house number. Pay the $0.30 redelivery fee today:\nparcelhop-redeliver.help/x9',s:1,w:'The 30 cents is bait. They want the card number you type in.',t:'Never use the link. Open the store’s own app or site and check the order there.'},
 {k:T,f:'Maple Street Pharmacy',c:'You asked for a refill yesterday.',m:'Your prescription is ready for pickup. We’re open until 9 PM. Reply STOP to opt out.',s:0,w:'You were expecting it, and it doesn’t ask for money, a link or information.',t:'Good signs: expected, specific, and wants nothing from you.'},
@@ -171,8 +175,8 @@ n:['A billing department doesn’t email from an address like that.','They don�
 {k:C,f:'Your son, on video',c:'It’s his face and his voice. You ask for the family code word.',a:1,m:'Dad, there’s no time for that! I’m at the airport, they’re holding my passport. Just wire the money!',s:1,w:'Face and voice can both be faked live now. Dodging the code word told you everything.',t:'No code word, no money. Hang up and call him back.'},
 {k:T,f:'QuickCart Delivery',c:'You ordered dog food on Monday.',m:'Delivered: your order was left on the front porch at 2:14 PM.',s:0,w:'You ordered it, and it’s only telling you where it is.',t:'The proof is on the porch.'},
 {k:E,f:'Flixaroo',c:'You do have a Flixaroo account.',s:1,
-d:em('#6a1fb5','Flixaroo','Flixaroo','[[1|billing@flixaroo-accounts.help]]','Action needed: your payment was declined',`<h4>We couldn’t process your payment</h4><p>[[2|Hello Customer]],</p><p>Your membership is on hold. [[3|Update your payment details within 24 hours]] or your account and watch history will be permanently deleted.</p>{{Update payment|flixaroo.member-update.help/pay}}<p>The Flixaroo Team</p>`),
-n:['Flixaroo’s site is flixaroo.com. This is a different address with the name stuck in it.','Your real account knows your name.','A deadline and a threat, so you’ll tap before you look.'],w:'The design is a perfect copy. The addresses aren’t. In a link, what counts is the part just before the first slash: member-update.help.',t:'Open the app yourself. If there’s a payment problem, it’ll say so there.'},
+d:em('#6a1fb5','Flixaroo','Flixaroo','[[1|billing@flixaroo-accounts.help]]','Action needed: your payment was declined',`<h4>We couldn’t process your payment</h4><p>[[2|Hello Customer]],</p><p>Your membership is on hold. [[3|Update your payment details within 24 hours]] or your account and watch history will be permanently deleted.</p>{{flixaroo.com/account/payment|flixaroo.member-update.help/pay}}<p>The Flixaroo Team</p>`),
+n:['Flixaroo’s site is flixaroo.com. This is a different address with the name stuck in it.','Your real account knows your name.','A deadline and a threat, so you’ll tap before you look.'],w:'The link says flixaroo.com, but that’s only the words on top. Hover and you see where it really goes: member-update.help.',t:'Open the app yourself. If there’s a payment problem, it’ll say so there.'},
 {k:E,f:'Bill Harmon',c:'You used to work with Bill.',s:1,
 d:em('#2b5fb8','SheetShare','Bill Harmon via SheetShare','[[1|no-reply@sheetshare-docs.top]]','Bill shared “Christmas bonus list” with you',`<h4>Bill Harmon shared a file with you</h4><p>[[2|“Did you see what everyone got?? Don’t forward this.”]]</p><div class="file">Christmas bonus list.xlsx</div>{{Open file|sheetshare-docs.top/signin?doc=bonus}}<p>[[3|You’ll need to enter your email password to view this file.]]</p>`),
 n:['Look at the sender’s address, not the name. Anyone can type “Bill Harmon.”','Juicy gossip is bait. It’s supposed to make you click before you think.','A shared file never needs your email password.'],w:'It’s a fake sign-in page waiting to grab your password.',t:'Call or text Bill and ask if he sent it.'},
@@ -305,7 +309,7 @@ const leftText=()=>{const n=fresh().length;return n?n+(n===1?' question':' quest
 const label=t=>t.n.trim()||'Mystery team';
 function begin(){S.teams.forEach(t=>Object.assign(t,{p:0,vote:null,all:false,used:false,d:0}));
   try{localStorage.setItem('sol-names',JSON.stringify(S.teams.map(t=>t.n)))}catch(e){}
-  deal();S.i=0;S.peek=false;S.log=[];S.sk={};S.loot=0;S.took=0;S.open=false;S.v='play';draw();scrollTo(0,0)}
+  deal();S.i=0;S.peek=false;S.log=[];S.sk={};S.loot=0;S.took=0;S.clk=false;S.open=false;S.v='play';draw();scrollTo(0,0)}
 let mute=false,ac=null,rolling=0;try{mute=localStorage.getItem('sol-mute')==='1'}catch(e){}
 function tone(f,at,len,type='triangle',vol=.2,to=f){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+len);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.02)}
 function hiss(at,len,vol,freq){const n=Math.ceil(ac.sampleRate*len),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const x=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();x.buffer=b;q.type='bandpass';q.frequency.value=freq;g.gain.value=vol;x.connect(q).connect(g).connect(ac.destination);x.start(ac.currentTime+at)}
@@ -351,18 +355,27 @@ function draw(){
     ${Object.keys(S.sk||{}).length?`<div class="haul"><svg aria-hidden="true"><use href="#${S.loot?'rich':'coon'}"/></svg><div><h2>${S.loot?'The raccoon got away with '+cash(S.loot):'The raccoon went home broke'}</h2><p>${S.loot?'Pretend money tonight. Let’s keep it that way.':'Nobody fell for a single scam.'}</p></div></div>`:''}
     ${Object.keys(S.sk||{}).length?`<h2>How the room did</h2><div class="skl">${SK.map((n,i)=>{const v=S.sk[i];return v?`<div><p><b>${n}</b><span>${v[0]} of ${v[1]} right</span></p><i><u style="width:${100*v[0]/v[1]}%"></u></i></div>`:''}).join('')}</div>`:''}
     ${(S.log||[]).length?`<h2>What fooled us</h2><div class="miss-l">${S.log.map(m=>{const q=Q[m.q];return `<div><h3>${q.f}: ${q.s?'scam':'legit'}</h3>${q.s?`<p>${AT[m.q][0]}</p>`:''}<p class="who">Fooled ${m.who.map(esc).join(' and ')}</p><p>${q.c}</p><p><b>${q.t}</b></p></div>`}).join('')}</div>`:''}
-    <div class="rules"><h2>Before anyone leaves the table</h2><ul><li><b>Pick a family code word.</b> Say it out loud, don’t text it. No code word, no money.</li><li><b>Urgent, secret and about money?</b> It’s a scam.</li><li><b>Hang up and call back</b> on a number you already have. Faces and voices can be faked.</li><li><b>Never read a login code</b> to anyone who contacts you.</li><li><b>Payment details changed?</b> Call a number you already had before you pay.</li><li><b>No gift cards, crypto or wires</b> to fix a “problem.”</li><li><b>If it happens, call family right away.</b> No teasing. Then call the bank, since speed helps get money back.</li></ul>
+    <div class="rules"><h2>Before anyone leaves the table</h2><ul><li><b>Pick a family code word.</b> Say it out loud, don’t text it. No code word, no money.</li><li><b>Urgent, secret and about money?</b> It’s a scam.</li><li><b>Hang up and call back</b> on a number you already have. Faces and voices can be faked.</li><li><b>Look before you click.</b> Hover over a link to see where it goes. Whoever’s name is just before the first slash owns the site. Not sure? Skip the link and go there yourself.</li><li><b>Never read a login code</b> to anyone who contacts you.</li><li><b>Payment details changed?</b> Call a number you already had before you pay.</li><li><b>No gift cards, crypto or wires</b> to fix a “problem.”</li><li><b>If it happens, call family right away.</b> No teasing. Then call the bank, since speed helps get money back.</li></ul>
     <p>In the US, report scams at <a style="color:var(--gold)" href="https://reportfraud.ftc.gov">reportfraud.ftc.gov</a>. If someone has your personal information, go to <a style="color:var(--gold)" href="https://www.identitytheft.gov">identitytheft.gov</a>.</p></div>`;
   }
   if(f&&$(f))$(f).focus({preventScroll:true});
 }
+let held=false,wait=0;
+function showUrl(){const b=$('peek'),p=$('url');if(!b||!p)return;p.innerHTML=urlText(b.dataset.u);p.classList.toggle('tip',!!(S.peek||S.open))}
+const onLink=e=>!S.open&&!S.peek&&e.target.closest&&e.target.closest('#peek');
+const look=()=>{S.peek=true;showUrl()};
+document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&onLink(e)){clearTimeout(wait);wait=setTimeout(look,200)}});
+document.addEventListener('pointerdown',e=>{held=false;if(e.pointerType!=='mouse'&&e.target.closest('#peek')&&!S.open){clearTimeout(wait);wait=setTimeout(()=>{held=true;look()},450)}});
+for(const n of['pointerout','pointerup','pointercancel'])document.addEventListener(n,()=>clearTimeout(wait));
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#peek'))e.preventDefault()});
+document.addEventListener('focusin',e=>{if(onLink(e)&&e.target.matches(':focus-visible'))look()});
 document.addEventListener('input',e=>{const m=/^n(\d)$/.exec(e.target.id);if(m)S.teams[m[1]].n=e.target.value});
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled||(rolling&&!['quit','mute'].includes(b.id)))return;const id=b.id,m=/^([xsga])(\d)$/.exec(id),t=m&&S.teams[m[2]];
   if(id==='say'){hush();try{const u=new SpeechSynthesisUtterance(Q[S.deck[S.i]].m);speechSynthesis.speak(u)}catch(x){}return}
   if(id==='add')S.teams.push({n:'Team '+(S.teams.length+1)});
   else if(/^l\d+$/.test(id))S.len=+id.slice(1);
-  else if(id==='peek')S.peek=true;
+  else if(id==='peek'){if(!held&&!S.open){S.clk=true;showUrl()}held=false;return}
   else if(/^d(hard|mix|doc|ai)$/.test(id))S.mode=id.slice(1);
   else if(id==='start'||id==='again')return begin();
   else if(id==='edit')S.v='setup';
@@ -374,7 +387,7 @@ document.addEventListener('click',e=>{
   else if(m&&m[1]==='g')t.vote=0;
   else if(m&&m[1]==='a')t.all=!t.all;
   else if(id==='show'){hush();if(mute)return reveal();fx('roll');rolling=setTimeout(()=>{rolling=0;reveal()},1250);b.textContent='Drumroll…';b.disabled=true;return}
-  else if(id==='next'){hush();S.peek=false;S.teams.forEach(t=>{t.vote=null;t.all=false});S.open=false;if(++S.i>=S.deck.length){S.v='end';fx('win')}}
+  else if(id==='next'){hush();S.peek=false;S.clk=false;S.teams.forEach(t=>{t.vote=null;t.all=false});S.open=false;if(++S.i>=S.deck.length){S.v='end';fx('win')}}
   else return;
   draw();if(['next','quit','edit'].includes(id))scrollTo(0,0);
 });
